@@ -22,6 +22,8 @@ Lors de la demande de PR, l'utilisateur doit préciser dans son message:
 
 - Closes #[numéro de l'issue]
 
+***
+
 ### Code
 L'ensemble des éléments présent dans le code doivent être écrit en anglais. 
 
