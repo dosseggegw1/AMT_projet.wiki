@@ -13,7 +13,11 @@ La branche **main** est uniquement utilisé pour les releases officiels de l'app
 Chaque **feature_XX** possède sa propre branche. Lorsqu'elle est terminée, elle est merge avec la branche **develop**. 
 
 Les branches utilisés pour le développement de l'application seront nommées de la sorte:
-- [feature]_[nom de la feature]
+- feature_[nom de la feature]
+
+#### Release
+Les branches utilisés pour les releases seront basées sur la branche **develop** et porterons les noms :
+- release/[x.x.x]
 
 #### Commit
 Les commit seront nommés de la sorte:
