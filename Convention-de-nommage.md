@@ -19,7 +19,7 @@ Les branches utilisées pour les releases seront basées sur la branche **develo
 Une fois la release créée, elle est mergée sur la branche **main**.
 
 #### Commit
-Les commit seront nommés de la sorte:
+Les commits seront nommés de la sorte:
 
 - brève description du commit 
 
