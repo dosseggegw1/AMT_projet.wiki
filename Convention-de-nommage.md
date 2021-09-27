@@ -7,7 +7,7 @@ Les issues seront nommées de la sorte:
 Par exemple:
 - [Créer|Ajouter|Modifier|Supprimer|...]
 
-#### Branches
+#### Branches (basé sur Gitflow Workflow)
 La branche **main** est uniquement utilisé pour les releases officiels de l'application alors que la branche **develop** sert de branche d'intégration des features.
 
 Chaque **feature_XX** possède sa propre branche. Lorsqu'elle est terminée, elle est merge avec la branche **develop**. 
