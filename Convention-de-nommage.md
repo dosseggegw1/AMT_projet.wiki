@@ -31,17 +31,35 @@ Lors de la demande de PR, l'utilisateur doit préciser dans son message:
 ***
 
 ### Code
-L'ensemble des éléments présent dans le code doivent être écrit en anglais. 
+L'ensemble des éléments présents dans le code doivent être écrit en anglais. 
 
 #### Variables
 Le nom des variables est en camelcase et doit être explicite. 
 
-- exemple...
+- userName
+- userPassword
 
 #### Fonctions
-... 
+Le nom des fonctions est en camelcase et doit être explicite en indiquant son rôle. 
+
+- getUserName()
+- sendQuery()
 
 #### Commentaires
-...
+Chaque fonction doit être commentée pour que son rôle et son usage soient clairs : 
+```
+/**
+* <description de la fonction>
+*
+* @param ...
+* @return ...
+*/
+```
+
+Des commentaires peuvent être ajoutés dans les fonctions pour préciser certaines actions : 
+```
+// <commentaire d'une ligne clarifiant le code>
+```
+
 
 
