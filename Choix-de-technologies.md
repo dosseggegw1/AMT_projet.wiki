@@ -13,4 +13,10 @@ Pour pouvoir dessiner nos diagrammes UML, nous nous sommes arrêtés sur 2 outil
 * StarUML
 * draw.io
 Même si nous reconnaissant une certaine supériorité à StarUML pour ce qui est de la création et gestion de diagramme de classes, nous préférons utiliser draw.io car ce dernier a un catalogue de diagramme plus large permettant de créer des diagrammes de séquences ou d'activité si le besoin se présente durant le projet. Cet outil permet également d'intégrer le diagramme directement dans notre repository github.
-r
+
+## Template e-commerce
+Afin d'intégrer une interface graphique à notre web app, nous avons choisi un template disponible sur https://www.free-css.com/
+Nous nous sommes arrêtés sur 2 templates en particulier : 
+* https://www.free-css.com/free-css-templates/page264/lion
+* https://www.free-css.com/free-css-templates/page236/dailyshop
+Notre choix se portera sur le template "Lion" car ce dernier paraît plus moderne et plus épuré que son vis-à-vis.
