@@ -2,22 +2,21 @@
 #### Issues
 Les issues seront nommées de la sorte:
 
-- [Verbe] + sujet
+- [action] + [sujet]
 
-Par exemple:
-- [Créer|Ajouter|Modifier|Supprimer|...]
-
-#### Branches (basé sur Gitflow Workflow)
-La branche **main** est uniquement utilisé pour les releases officiels de l'application alors que la branche **develop** sert de branche d'intégration des features.
+#### Branches (basé sur Gitflow)
+La branche **main** est uniquement utilisée pour les releases officielles de l'application alors que la branche **develop** sert de branche d'intégration des features.
 
 Chaque **feature_XX** possède sa propre branche. Lorsqu'elle est terminée, elle est merge avec la branche **develop**. 
 
-Les branches utilisés pour le développement de l'application seront nommées de la sorte:
+Les branches utilisées pour le développement de l'application seront nommées de la sorte:
 - feature_[nom de la feature]
 
 #### Release
-Les branches utilisés pour les releases seront basées sur la branche **develop** et porterons les noms :
-- release/[x.x.x]
+Les branches utilisées pour les releases seront basées sur la branche **develop** et porteront les noms :
+- release_[x.x.x]
+
+Une fois la release créée, elle est mergée sur la branche **main**.
 
 #### Commit
 Les commit seront nommés de la sorte:
