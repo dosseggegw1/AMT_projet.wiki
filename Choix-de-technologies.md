@@ -1,5 +1,3 @@
-# Choix de technologies
-
 ## Base de données 
 Nous avons choisi d'utiliser le service de base de données MySQL pour les raisons suivantes : 
 * compatible avec Java
