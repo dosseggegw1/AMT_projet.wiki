@@ -10,7 +10,7 @@ Par exemple:
 #### Branches
 La branche **main** est uniquement utilisé pour les releases officiels de l'application alors que la branche **develop** sert de branche d'intégration des features.
 
-Chaque feature possède sa propre branche. Lorsqu'elle est terminée, elle est merge avec la branche **develop**. 
+Chaque **feature_XX** possède sa propre branche. Lorsqu'elle est terminée, elle est merge avec la branche **develop**. 
 
 Les branches utilisés pour le développement de l'application seront nommées de la sorte:
 - [feature]_[nom de la feature]
