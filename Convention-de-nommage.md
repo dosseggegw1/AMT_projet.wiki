@@ -46,7 +46,7 @@ Le nom des fonctions est en camelcase et doit être explicite en indiquant son r
 - sendQuery()
 
 #### Commentaires
-Chaque fonction doit être commentée pour que son rôle et son usage soient clairs : 
+Chaque fonction doit être commentée en **anglais** pour que son rôle et son usage soient clairs : 
 ```
 /**
 * <description de la fonction>
@@ -56,7 +56,7 @@ Chaque fonction doit être commentée pour que son rôle et son usage soient cla
 */
 ```
 
-Des commentaires peuvent être ajoutés dans les fonctions pour préciser certaines actions : 
+Des commentaires en **anglais** peuvent être ajoutés dans les fonctions pour préciser certaines actions : 
 ```
 // <commentaire d'une ligne clarifiant le code>
 ```
