@@ -1,4 +1,3 @@
-# Convention de nommage
 ## Sur Github
 #### Issues
 
@@ -27,3 +26,5 @@ Les commit seront nommés de la sorte:
 Lors de la demande de PR, l'utilisateur doit préciser dans son message:
 
 - Closes #[numéro de l'issue]
+
+## Dans le code
