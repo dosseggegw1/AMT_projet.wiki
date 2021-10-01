@@ -30,3 +30,8 @@ Etant donné qu'on utilise J2EE en appliquant le patron de conception MVC, nous 
 * Bonne documentation détaillée
 * Léger
 * Open-source
+
+## Intégration continue
+Nous avons choisi Maven comme outil pour l'intégration continu, car:
+* Les membres de l'équipe connaisse déjà l'outil
+* Bonnes documentation en ligne
