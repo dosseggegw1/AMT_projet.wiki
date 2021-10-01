@@ -61,5 +61,13 @@ Des commentaires en **anglais** peuvent être ajoutés dans les fonctions pour p
 // <commentaire d'une ligne clarifiant le code>
 ```
 
+#### Tests unitaires
+Le nom des tests doit avoir le format : TypeObjet_NomTest_ResultatAttendu()
 
+Le contenu des tests doit avoir le format : 
+```
+// given : l'objet à tester (initialisation du contexte de test)
+// when : l'action à tester (méthode appelée du modèle)
+// then : résultat attendu (assertion)
+```
 
