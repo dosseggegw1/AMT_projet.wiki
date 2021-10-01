@@ -35,3 +35,5 @@ Etant donné qu'on utilise J2EE en appliquant le patron de conception MVC, nous 
 Nous avons choisi Maven (3.8.2) comme outil pour l'intégration continu, car:
 * Les membres de l'équipe connaisse déjà l'outil
 * Bonnes documentation en ligne
+
+## Test unitaire
