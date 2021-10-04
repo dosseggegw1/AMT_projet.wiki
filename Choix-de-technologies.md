@@ -38,5 +38,5 @@ Nous avons choisi Maven (3.8.2) comme outil pour l'intégration continu, car:
 
 ## Test unitaire
 Pour les tests unitaire nous allons utiliser le framework de test Junit.
-Nous allons utiliser la version 5.
+Nous allons utiliser la version 4.
 La méthode given-when-then est utilisé pour les tests unitaire.
