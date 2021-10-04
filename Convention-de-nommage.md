@@ -12,6 +12,9 @@ Chaque **feature_XX** possède sa propre branche. Lorsqu'elle est terminée, ell
 Les branches utilisées pour le développement de l'application seront nommées de la sorte:
 - feature_[nom de la feature]
 
+En cas de nom de branche avec plusieurs mots, nous utiliserons la notation camel case après le underscore initial suivant `feature`:
+- feature_helloWorld
+
 #### Release
 Les branches utilisées pour les releases seront basées sur la branche **develop** et porteront les noms :
 - release_[x.x.x]
