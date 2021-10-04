@@ -15,3 +15,10 @@
 		* https://www.free-css.com/free-css-templates/page236/dailyshop
 5. Automatisation tests Github (Github Actions) -> Rui
 	- Maven
+
+## Notes du 04.10.21
+
+/!\ Différences : 
+JEE -> Java Enterprise Edition, 
+JSE -> Java Standard Edition (Java 11)
+
