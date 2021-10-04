@@ -5,11 +5,13 @@ Commande pour accéder à la DMZ en SSH
 ssh -L 23:[privateIpAddress]:22 -L 8081:[privateIpAddress]:8080 [userName]@[publicIpAddress] -i "[pathToDmzSshKey.pem]"
 ```
 
-Commande pour accéder au server applicatif en SSH
+Commande pour accéder au serveur applicatif en SSH
 ```
 # Second ssh session
 # Establish connection to the application server in the private subnet
 ssh [userName]@localhost -p 23 -i "[pathToApplicationServerSshKey.pem]"
 ```
+Ces 2 commandes sont à exécuter sur notre machine locale, il faut également avoir un accès SSH sur la DMZ avant de pouvoir lancer l'accès SSH sur le serveur applicatif
+
 
 WARNING : Il est important de noter que pour utiliser les clés SSH il faut restreindre leur accès uniquement à votre utilisateur puisque ces clés sont des clés privées.
