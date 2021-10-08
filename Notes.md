@@ -19,7 +19,7 @@
 ## Notes du 04.10.21
 
 /!\ Différences : 
-JEE -> Java Enterprise Edition, 
+JEE -> Java Enterprise Edition, <br/>
 JSE -> Java Standard Edition (Java 11)
 
 ## Note du 08.10.2021
@@ -29,7 +29,7 @@ JSE -> Java Standard Edition (Java 11)
 * classes + relations entre les classes + contraintes 
 * concept d'encapsulation -> data hiding (public, private, protected)
 * classe : attributs + méthodes (mentionné dans quel package c'est) 
-/!\ A retenir : ne pas utiliser de variables publiques (sauf si très justifiable).
+<br/>/!\ A retenir : ne pas utiliser de variables publiques (sauf si très justifiable).
 * ne pas laisser transparaitre le langage dans le diagramme (indépendant du langage)
 * constructeur : même nom que la classe (mais n'initialise pas forcément tous les attributs de la classe) + pas de type de retour
 * propriétés réelles : accède aux attributs privés de la classe 
