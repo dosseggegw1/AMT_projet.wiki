@@ -22,8 +22,8 @@
 JEE -> Java Enterprise Edition, <br/>
 JSE -> Java Standard Edition (Java 11)
 
-## Note du 08.10.2021
-# Notions de base à retenir - UML : 
+## Notes du 08.10.2021
+### Notions de base à retenir - UML : 
 * pas besoin de tout noter sur le diagramme, il faut que ce soit compréhensible et lisible
 * faire évoluer en parallèle le code et la modélisation
 * classes + relations entre les classes + contraintes 
