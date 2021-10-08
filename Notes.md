@@ -36,6 +36,4 @@ JSE -> Java Standard Edition (Java 11)
 * propriétés dérivées : calcul possible (parfois obligatoire) à partir d'attributs, donc pas besoin de stocker le résultat -> en cas d'utilisation de variables calculés, utiliser des propriétés dérivées
 * static : méthode appartennant à une classe plutôt qu'à une instance de la classe, accessible par toutes les instances de la classe
 * relations : dépendance (indique un lien entre deux classes, l'objet d'une classe utilise l'objet d'une autre classe), association (unidirectionnelle : objet stocke un autre objet dans un champ; bidirectionnelle : deux objets se stockent mutuellement dans des champs), aggrégation (un objet fait partie d'un autre), composition (comme l'aggrégation mais les durées de vie sont liées).
-
-
-* 
+ 
