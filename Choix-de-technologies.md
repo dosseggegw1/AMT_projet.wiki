@@ -31,6 +31,12 @@ Etant donné qu'on utilise J2EE en appliquant le patron de conception MVC, nous 
 * Léger
 * Open-source
 
+##  Gestion des objets en base de données relationnelle
+Nous avons décidé d'utiliser un ORM au lieu de JDBC pour la liaison application-base de données. Nous avons pris ce framework pour les raisons suivantes:
+* Faciliter d'implémenter les méthodes CRUD
+* Bonne organisation du code
+* Directement inclu dans le serveur applicatif WildFly
+
 ## Intégration continue
 Nous avons choisi Maven (3.8.2) comme outil pour l'intégration continu, car:
 * Les membres de l'équipe connaissent déjà l'outil
