@@ -9,3 +9,7 @@ Nous avons créé une conversation Telegram pour les échanges informels au sein
 ## Code With Me
 
 Nous allons également utiliser **Code With Me**, disponible dans tous les IDE de la suite JetBrains, pour les moments nécessitant du *pair programming*.
+
+## IceScrum
+
+Nous utilisons l'outil collaboratif IceScrum pour nous organiser, suivre les tâches à effectuer et effectuées, répartir le travail entre les membres de l'équipe. Le suivi peut être fait en temps réel pour peu que les développeurs maintiennent à jour l'outil.
