@@ -1,4 +1,4 @@
-### Github
+### Github & Git-flow
 #### Issues
 Les issues seront nommées de la sorte:
 
@@ -33,7 +33,7 @@ Lors de la demande de PR, l'utilisateur doit préciser dans son message:
 
 ***
 
-### Code
+### Convention de nommage - code
 L'ensemble des éléments présents dans le code doivent être écrit en anglais. 
 
 #### Variables
