@@ -4,7 +4,7 @@ Créer une application web servant de site e-commerce basé sur la vente de vêt
 
 # Moyen terme
 
-Adapter l'application, notamment sa direction artistique et ce qui sera mis en vente dessus, afin de satisfaire les besoins et attentes du Lausanne-Sport Esports.
+Adapter l'application, notamment sa direction artistique et de ce qui sera mis en vente dessus, afin de satisfaire les besoins et attentes du Lausanne-Sport Esports.
 
 # Long terme
 
