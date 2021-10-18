@@ -24,12 +24,13 @@ Nous nous sommes arrêtés sur 2 templates en particulier :
 Notre choix se portait sur le template "Lion" car ce dernier paraissait plus moderne et plus épuré que son vis-à-vis. Malheureusement, le template "Lion" ne fonctionne pas convenablement, nous avons donc pris notre second choix qui est fonctionnel.
 
 ## Serveur d'applications
-Etant donné qu'on utilise J2EE en appliquant le patron de conception MVC, nous avons regardé les différentes alternatives pour un serveur d'application. Notre choix s'est donc porté sur _WildFly_ pour les raisons suivantes:
+Etant donné qu'on utilise Jakarta EE en appliquant le patron de conception MVC, nous avons regardé les différentes alternatives pour un serveur d'application. Notre choix s'est donc porté sur _WildFly_ pour les raisons suivantes:
 * Dernière release récente (2021-03-11)
 * Simple d'utilisation
 * Bonne documentation détaillée
 * Léger
 * Open-source
+* Possibilité de changer de Jakarta EE à Java EE sans changer le serveur applicatif
 
 ##  Gestion des objets en base de données relationnelle
 Nous avons décidé d'utiliser un ORM au lieu de JDBC pour la liaison application-base de données. Nous avons pris ce framework pour les raisons suivantes:
