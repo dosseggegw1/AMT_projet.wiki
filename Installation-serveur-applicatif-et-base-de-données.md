@@ -31,8 +31,8 @@ Une fois tout cela terminé, entrez cette commande pour vérifier que le systèm
 ````bash
 sudo systemctl status mysql
 ````
-````bash
-mysql.service - MySQL Community Server
+````
+● mysql.service - MySQL Community Server
      Loaded: loaded (/lib/systemd/system/mysql.service; enabled; vendor preset:>
      Active: active (running) since Wed 2021-10-20 17:05:29 CEST; 1s ago
        Docs: man:mysqld(8)
