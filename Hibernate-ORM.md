@@ -44,12 +44,13 @@ Voilà un exemple de configuration:
       </property>
       
       <!-- List of XML mapping files -->
-      <mapping resource = "Employee.hbm.xml"/>
+      <mapping class="com.org.model.Employee"/>
       
    </session-factory>
 </hibernate-configuration>
 ````
-### Mapping d'une table
+### Méthode 1 
+#### Mapping d'une table
 
 On voit que dans le fichier `hibernate.cfg.xml`, on précise nos classes de mapping. Cette classe de mapping sert à faire l'entre-deux entre la table de la base de données et la classe POJO (classe modèle). On va donc littéralement traduire la table de la base de données vers le fichier de la classe XML. Exemple de table:
 
@@ -88,7 +89,7 @@ Fichier de mapping:
    </class>
 </hibernate-mapping>
 ````
-### Classe POJO
+#### Classe POJO
 Une classe POJO (Plain Old Java Object) est une classe modèle d'une table de la base de données.
 
 ````java
@@ -138,7 +139,61 @@ public class Employee {
    }
 }
 ````
+### Méthode 2 (préférée !!)
+Cette méthode permet de supprimer le fichier XML de mapping et d'avoir seulement une classe modèle avec des annotations en plus. On utilise l'API JPA (Java Persistence API) qui permet d'ajouter des fonctions dans la classe POJO.
 
+````java
+@Entity
+@Table(name = "EMPLOYEE")
+public class Employee {
+   @Id @GeneratedValue
+   @Column(name = "id")
+   private int id;
+
+   @Column(name = "first_name")
+   private String firstName;
+
+   @Column(name = "last_name")
+   private String lastName;
+
+   @Column(name = "salary")
+   private int salary;  
+
+   public Employee() {}
+   
+   public int getId() {
+      return id;
+   }
+   
+   public void setId( int id ) {
+      this.id = id;
+   }
+   
+   public String getFirstName() {
+      return firstName;
+   }
+   
+   public void setFirstName( String first_name ) {
+      this.firstName = first_name;
+   }
+   
+   public String getLastName() {
+      return lastName;
+   }
+   
+   public void setLastName( String last_name ) {
+      this.lastName = last_name;
+   }
+   
+   public int getSalary() {
+      return salary;
+   }
+   
+   public void setSalary( int salary ) {
+      this.salary = salary;
+   }
+}
+````
 
 > sources
 * https://docs.jboss.org/hibernate/core/3.6/reference/fr-FR/html/tutorial.html
