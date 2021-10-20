@@ -37,6 +37,40 @@ Pour finir, on veut que WildFly tourne avec l'utilisateur `wildfly` a qui il fau
 sudo chown -RH wildfly: /opt/wildfly
 ````
 
+#### Configurer WildFly comme service
+Cette configuration suivante permet à WildFly de s'executer en tant que service : 
+````bash
+sudo mkdir -p /etc/wildfly
+sudo cp /opt/wildfly/docs/contrib/scripts/systemd/wildfly.conf /etc/wildfly/
+````
+On modifie ensuite le fichier `/etc/wildfly/wildfly.conf` de la manière suivante :  
+````bash
+# The configuration you want to run
+WILDFLY_CONFIG=standalone.xml
+
+# The mode you want to run
+WILDFLY_MODE=standalone
+
+# The address to bind to
+WILDFLY_BIND=0.0.0.0
+````
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxx
+````bash
+sudo cp /opt/wildfly/docs/contrib/scripts/systemd/launch.sh /opt/wildfly/bin/
+sudo sh -c 'chmod +x /opt/wildfly/bin/*.sh'
+sudo cp /opt/wildfly/docs/contrib/scripts/systemd/wildfly.service /etc/systemd/system/
+sudo systemctl daemon-reload
+````
+Pour finir, on démarre le service et lui permet d'être automatiquement lancé lors du boot : 
+````bash
+sudo systemctl start wildfly
+sudo systemctl enable wildfly
+
+# On peut vérifier le statut du service avec cette commande
+sudo systemctl status wildfly
+````
+
+
 
 ## MySQL
 Nous allons expliquer comment installer MySQL sur une distribution Linux (sur Debian), la mise en place de l'environnement, ainsi qu'ajouter une petit documentation pour les commandes.
