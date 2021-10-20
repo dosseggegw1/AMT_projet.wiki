@@ -32,15 +32,19 @@ public class User {
 Description des annotations:
 |   Annotation   |   Description   |  Exemple  |
 | ---- | ---- | ---- |
-|  @Entity    |  Précise que la classe actuelle est une entité (le mapping entre le modèle de domaine persistant et une table de la base de données)    |  @Entity(name="User")    |
-|  @Table    |  Spéicifie la table primaire de la classe annotée    |   @Table(name="User")   |
-|   @Id   |      |      |
-| @GeneratedValue||
-| @Column ||
-| @NamedQuery ||
-| @NamedQueries||
+|  `@Entity `   |  Précise que la classe actuelle est une entité (le mapping entre le modèle de domaine persistant et une table de la base de données)    |  `@Entity(name="User")`    |
+|  `@Table  `  |  Spéicifie la table primaire de la classe annotée    |   `@Table(name="User")`   |
+|   `@Id `  |  Spécifie l'Id de l'entité, toujours obligatoire    | ` @Id   ` |
+| `@GeneratedValue`| Spécifie que la valeur l'id de l'entité est automatiquement générée |`@GeneratedValue(strategy=GenerationType.{AUTO, IDENTITY, SEQUENCE, TABLE})`|
+| `@Column` |Spécifie que c'est un attribut de la base de données|`@Column(name="password", nullable=true, length=50`|
+| `@NamedQuery `| Spécifie une requête avec un nom (possibilité de l'appeler dans une autre classe)|`@NamedQuery(name="selectUserEmail", query = "SELECT emailAddress from User")`|
+| `@NamedQueries`| Spécifie plusieurs `@NamedQuery`|`@NamedQueries({@NamedQuery(name="selectUserEmail", query = "SELECT emailAddress from User"), @NamedQuery...})`|
+|`@OneToOne`|Spécifie une relation d'un-à-un avec une clé étrangère|`@OneToOne`</br>
+	`@JoinColumn(name = "details_id")`</br>
+	`private PhoneDetails details;`|
 
-
+/!\ je vous encourage vivement de jeter un coup d'oeil sur la doc qui est très complète
 
 > sources:
 * [All JPA Annotations](https://dzone.com/articles/all-jpa-annotations-mapping-annotations)
+* [Annotations Doc](https://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#associations-one-to-one)
