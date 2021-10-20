@@ -116,6 +116,7 @@ yes/no? #saisir yes
 To represent the user add the following to the server-identities definition <secret value="..." />
 ````
 Le nouvel utilisateur sera ainsi ajouté aux fichiers d'authentification. 
+> Il est aussi possible de gérer les comptes utilisateurs depuis l'interface graphique si celle-ci a été mise en place.
 
 #### Activer au pannel administrateur
 
