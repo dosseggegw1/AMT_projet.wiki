@@ -140,7 +140,9 @@ public class Employee {
 }
 ````
 ### Méthode 2 (préférée !!)
-Cette méthode permet de supprimer le fichier XML de mapping et d'avoir seulement une classe modèle avec des annotations en plus. On utilise l'API JPA (Java Persistence API) qui permet d'ajouter des fonctions dans la classe POJO.
+Cette méthode permet de supprimer le fichier XML de mapping et d'avoir seulement une classe modèle avec des annotations en plus. On utilise l'API JPA (Java Persistence API) qui permet d'ajouter des fonctions dans la classe POJO. Pour les annotations et comment les utiliser, voir la page _JPA Annotations_.
+
+Il ne faut pas oublier d'ajouter la balise de mapping dans le fichier `hibernate.cfg.xml`.
 
 ````java
 @Entity
@@ -194,6 +196,81 @@ public class Employee {
    }
 }
 ````
+## Requêtes CRUD
+Afin d'effectuer des requêtes vers la base de données, il faut premièrement s'y connecter. Pour ce faire, il y a une classe `HibUtil` qui se trouve dans le package `util` du projet principal. 
+
+Afin de commencer une session (connexion avec des requêtes), on peut écrire cette ligne:
+````java
+Session session = HibUtil.getSessionFactory().getCurrentSession();
+````
+Pour fermer la session:
+````java
+HibUtil.getSessionFactory().close();
+````
+/!\ ne pas appeler cette dernière méthode pour l'instant, sinon la session est fermée définitivement.
+
+### CREATE
+````java
+session = HibUtil.getSessionFactory().getCurrentSession();
+// Pour commencer la requête
+session.beginTransaction();
+// Création d'un nouvel employé
+Employee employee = new Employee();
+employee.setFirstName(fname);
+employee.setLastName(lname);
+employee.setSalary(salary);
+// Sauvegarde du nouvel objet
+employeeID = (Integer)session.save(employee);
+// Commit des requêtes
+session.getTransaction().commit();
+session.close();
+````
+### READ
+````java
+session = HibUtil.getSessionFactory().getCurrentSession();
+// Pour commencer la requête
+session.beginTransaction();
+List employees = session.createQuery("FROM Employee").list(); 
+// Affichage de chaque employé
+for (Iterator iterator = employees.iterator(); iterator.hasNext();){
+   Employee employee = (Employee) iterator.next(); 
+   System.out.print("First Name: " + employee.getFirstName()); 
+   System.out.print("  Last Name: " + employee.getLastName()); 
+   System.out.println("  Salary: " + employee.getSalary()); 
+}
+// Commit des requêtes
+session.getTransaction().commit();
+session.close();
+````
+
+### UPDATE
+````java
+session = HibUtil.getSessionFactory().getCurrentSession();
+// Pour commencer la requête
+session.beginTransaction();
+// On récupère l'employé avec son ID qu'on a reçu lors de la création d'un objet (appel à la méthode save)
+Employee employee = (Employee)session.get(Employee.class, EmployeeID); 
+employee.setSalary( salary );
+session.update(employee); 
+// Commit des requêtes
+session.getTransaction().commit();
+session.close();
+````
+
+### DELETE
+````java
+session = HibUtil.getSessionFactory().getCurrentSession();
+// Pour commencer la requête
+session.beginTransaction();
+// On récupère l'employé avec son ID qu'on a reçu lors de la création d'un objet (appel à la méthode save)
+Employee employee = (Employee)session.get(Employee.class, EmployeeID); 
+session.delete(employee); 
+// Commit des requêtes
+session.getTransaction().commit();
+session.close();
+````
+
+
 
 > sources
 * https://docs.jboss.org/hibernate/core/3.6/reference/fr-FR/html/tutorial.html
