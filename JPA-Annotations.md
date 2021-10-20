@@ -39,9 +39,7 @@ Description des annotations:
 | `@Column` |Spécifie que c'est un attribut de la base de données|`@Column(name="password", nullable=true, length=50`|
 | `@NamedQuery `| Spécifie une requête avec un nom (possibilité de l'appeler dans une autre classe)|`@NamedQuery(name="selectUserEmail", query = "SELECT emailAddress from User")`|
 | `@NamedQueries`| Spécifie plusieurs `@NamedQuery`|`@NamedQueries({@NamedQuery(name="selectUserEmail", query = "SELECT emailAddress from User"), @NamedQuery...})`|
-|`@OneToOne`|Spécifie une relation d'un-à-un avec une clé étrangère|`@OneToOne`</br>
-	`@JoinColumn(name = "details_id")`</br>
-	`private PhoneDetails details;`|
+|`@OneToOne`|Spécifie une relation d'un-à-un avec une clé étrangère|`@OneToOne`<br /> `@JoinColumn(name = "details_id")`<br /> `private PhoneDetails details;`|
 
 /!\ je vous encourage vivement de jeter un coup d'oeil sur la doc qui est très complète
 
