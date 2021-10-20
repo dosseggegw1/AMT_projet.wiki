@@ -5,13 +5,13 @@ Un ORM (Object-Relational Mapping) est un outil qui permet de convertir des base
 
 Donc la base de données et liée directement au code Java à l'aide d'un driver (JTA, JDBC ou JNDI).
 
-## Fichiers
+## Fichiers du code
 ### Liaison avec MySQL Database
 Afin de pouvoir faire la connexion avec la base de donnée, il est nécessaire de préciser toute la configuration dans un fichier, `hibernate.cfg.xml`. Il y a plusieurs balises à utiliser dans le fichier.
 
 Voilà un exemple de configuration:
 
-````bash
+````xml
 <?xml version = "1.0" encoding = "utf-8"?>
 <!DOCTYPE hibernate-configuration SYSTEM 
 "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
@@ -44,11 +44,39 @@ Voilà un exemple de configuration:
       </property>
       
       <!-- List of XML mapping files -->
-      <mapping resource = "Employee.hbm.xml"/>
+      <mapping resource = "User.hbm.xml"/>
       
    </session-factory>
 </hibernate-configuration>
 ````
+### Mapping d'une table
+
+On voit que dans le fichier `hibernate.cfg.xml`, on précise nos classes de mapping. Cette classe de mapping sert à faire l'entre-deux entre la table de la base de données et la classe POJO (classe modèle).
+````xml
+<?xml version = "1.0" encoding = "utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC 
+"-//Hibernate/Hibernate Mapping DTD//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd"> 
+
+<hibernate-mapping>
+   <class name = "Employee" table = "EMPLOYEE">
+      
+      <meta attribute = "class-description">
+         This class contains the employee detail. 
+      </meta>
+      
+      <id name = "id" type = "int" column = "id">
+         <generator class="native"/>
+      </id>
+      
+      <property name = "firstName" column = "first_name" type = "string"/>
+      <property name = "lastName" column = "last_name" type = "string"/>
+      <property name = "salary" column = "salary" type = "int"/>
+      
+   </class>
+</hibernate-mapping>
+````
+
 
 > sources
 * https://www.tutorialspoint.com/hibernate/orm_overview.htm
