@@ -32,8 +32,8 @@ public class User {
 Description des annotations:
 |   Annotation   |   Description   |  Exemple  |
 | ---- | ---- | ---- |
-|  @Entity    |      |      |
-|  @Table    |      |      |
+|  @Entity    |  Précise que la classe actuelle est une entité (le mapping entre le modèle de domaine persistant et une table de la base de données)    |  @Entity(name="User")    |
+|  @Table    |  Spéicifie la table primaire de la classe annotée    |   @Table(name="User")   |
 |   @Id   |      |      |
 | @GeneratedValue||
 | @Column ||
