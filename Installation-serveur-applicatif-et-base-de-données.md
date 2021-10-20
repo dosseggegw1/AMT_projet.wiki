@@ -37,7 +37,7 @@ Pour finir, on veut que WildFly tourne avec l'utilisateur `wildfly` a qui il fau
 sudo chown -RH wildfly: /opt/wildfly
 ````
 
-#### Configurer WildFly comme service
+### Configurer WildFly comme service
 Cette configuration suivante permet à WildFly de s'executer en tant que service : 
 ````bash
 sudo mkdir -p /etc/wildfly
