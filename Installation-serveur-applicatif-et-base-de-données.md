@@ -1,5 +1,30 @@
+## WildFly
+Ci-dessous, vous trouverez comment nous avons installé le serveur applicatif Wildfly sur Debian 11 afin qu'il soit facile de reproduire son installation. Nous nous sommes basé sur le tuto suivant [source](https://linuxize.com/post/how-to-install-wildfly-on-debian-9/). 
 
-Wildfly
+#### Prérequis
+L'utilisation avec lequel nous allons installer les paquets doit posséder les privilèges sudo.
+
+#### Configuration de l'environnement
+Dans un premier temps, il faut installer Java pour que WildFly puisse fonctionner.
+````bash
+sudo apt update
+sudo apt install default-jdk
+````
+
+On crée ensuite un utilisateur et un groupe `wildfly` avec un home directory `/opt/wildfly` qui sera utilisé par le service.
+````bash
+sudo groupadd -r wildfly
+sudo useradd -r -g wildfly -d /opt/wildfly -s /sbin/nologin wildfly
+````
+
+#### Installation de WildFly
+Pour ce projet, nous avons utilisé la version 22.0.0 de WildFly. Pour avoir plus d'informations sur les versions disponibles, veuillez vérifier la [page de téléchargement](https://www.wildfly.org/downloads/). Si vous souhaitez utiliser une autre version, il suffit de modifier la variable `WILDFLY_VERSION`. 
+La première étape est le téléchargement l'archive comme suit :
+````bash
+WILDFLY_VERSION=22.0.0.Final
+wget https://download.jboss.org/wildfly/$WILDFLY_VERSION/wildfly-$WILDFLY_VERSION.tar.gz -P /tmp
+````
+
 
 ## MySQL
 Nous allons expliquer comment installer MySQL sur une distribution Linux (sur Debian), la mise en place de l'environnement, ainsi qu'ajouter une petit documentation pour les commandes.
