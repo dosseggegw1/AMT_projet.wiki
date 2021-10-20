@@ -1,10 +1,10 @@
 ## WildFly
 Ci-dessous, vous trouverez comment nous avons installé le serveur applicatif Wildfly sur Debian 11 afin qu'il soit facile de reproduire son installation. Nous nous sommes basé sur le tuto suivant [source](https://linuxize.com/post/how-to-install-wildfly-on-debian-9/). 
 
-#### Prérequis
+### Prérequis
 L'utilisation avec lequel nous allons installer les paquets doit posséder les privilèges sudo.
 
-#### Configuration de l'environnement
+### Configuration de l'environnement
 Dans un premier temps, il faut installer Java pour que WildFly puisse fonctionner.
 ````bash
 sudo apt update
@@ -17,7 +17,7 @@ sudo groupadd -r wildfly
 sudo useradd -r -g wildfly -d /opt/wildfly -s /sbin/nologin wildfly
 ````
 
-#### Installation de WildFly
+### Installation de WildFly
 Pour ce projet, nous avons utilisé la version 22.0.0 de WildFly. Pour avoir plus d'informations sur les versions disponibles, veuillez vérifier la [page de téléchargement](https://www.wildfly.org/downloads/). Si vous souhaitez utiliser une autre version, il suffit de modifier la variable `WILDFLY_VERSION`. 
 La première étape est le téléchargement l'archive comme suit :
 ````bash
@@ -69,6 +69,18 @@ sudo systemctl enable wildfly
 # On peut vérifier le statut du service avec cette commande
 sudo systemctl status wildfly
 ````
+### Ajuster le Firewall
+Dans le cas où le serveur serait protégé par un Firewall, il est nécessaire de permettre l'accès à l'interface de WildFly depuis un réseau extérieur. On autorise donc le trafic sur le port 8080 avec la commande suivante : 
+````bash
+sudo ufw allow 8080/tcp
+````
+
+### Tester l'installation de WildFly
+Pour accéder à la page par défaut de WildFly, lancer un navigateur et utiliser l'adresse suivante : 
+`http://<your_domain_or_IP_address>:8080`. Dans le cas où le serveur est fonctionnel, une page de bienvenue sera affiché.
+
+### Configuration du pannel administrateur
+
 
 
 
