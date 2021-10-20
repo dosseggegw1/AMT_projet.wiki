@@ -24,6 +24,18 @@ La première étape est le téléchargement l'archive comme suit :
 WILDFLY_VERSION=22.0.0.Final
 wget https://download.jboss.org/wildfly/$WILDFLY_VERSION/wildfly-$WILDFLY_VERSION.tar.gz -P /tmp
 ````
+Une fois le téléchargement effectué, on extrait les fichiers et on les place dans le directory `/opt` : 
+````bash
+sudo tar xf /tmp/wildfly-$WILDFLY_VERSION.tar.gz -C /opt/
+````
+Ensuite, on crée un lien symbolique `wildfly` qui pointe sur le répertoire d'installation : 
+````bash
+sudo ln -s /opt/wildfly-$WILDFLY_VERSION /opt/wildfly
+````
+Pour finir, on veut que WildFly tourne avec l'utilisateur `wildfly` a qui il faut donner accès au répertoire d'installation. On change donc le propriétaire (user + groupe) du répertoire. 
+````bash
+sudo chown -RH wildfly: /opt/wildfly
+````
 
 
 ## MySQL
