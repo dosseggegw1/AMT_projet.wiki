@@ -44,14 +44,26 @@ Voilà un exemple de configuration:
       </property>
       
       <!-- List of XML mapping files -->
-      <mapping resource = "User.hbm.xml"/>
+      <mapping resource = "Employee.hbm.xml"/>
       
    </session-factory>
 </hibernate-configuration>
 ````
 ### Mapping d'une table
 
-On voit que dans le fichier `hibernate.cfg.xml`, on précise nos classes de mapping. Cette classe de mapping sert à faire l'entre-deux entre la table de la base de données et la classe POJO (classe modèle).
+On voit que dans le fichier `hibernate.cfg.xml`, on précise nos classes de mapping. Cette classe de mapping sert à faire l'entre-deux entre la table de la base de données et la classe POJO (classe modèle). On va donc littéralement traduire la table de la base de données vers le fichier de la classe XML. Exemple de table:
+
+````mysql
+create table EMPLOYEE (
+   id INT NOT NULL auto_increment,
+   first_name VARCHAR(20) default NULL,
+   last_name  VARCHAR(20) default NULL,
+   salary     INT  default NULL,
+   PRIMARY KEY (id)
+);
+````
+Fichier de mapping:
+
 ````xml
 <?xml version = "1.0" encoding = "utf-8"?>
 <!DOCTYPE hibernate-mapping PUBLIC 
@@ -76,8 +88,59 @@ On voit que dans le fichier `hibernate.cfg.xml`, on précise nos classes de mapp
    </class>
 </hibernate-mapping>
 ````
+### Classe POJO
+Une classe POJO (Plain Old Java Object) est une classe modèle d'une table de la base de données.
+
+````java
+public class Employee {
+   private int id;
+   private String firstName; 
+   private String lastName;   
+   private int salary;  
+
+   public Employee() {}
+   public Employee(String fname, String lname, int salary) {
+      this.firstName = fname;
+      this.lastName = lname;
+      this.salary = salary;
+   }
+   
+   public int getId() {
+      return id;
+   }
+   
+   public void setId( int id ) {
+      this.id = id;
+   }
+   
+   public String getFirstName() {
+      return firstName;
+   }
+   
+   public void setFirstName( String first_name ) {
+      this.firstName = first_name;
+   }
+   
+   public String getLastName() {
+      return lastName;
+   }
+   
+   public void setLastName( String last_name ) {
+      this.lastName = last_name;
+   }
+   
+   public int getSalary() {
+      return salary;
+   }
+   
+   public void setSalary( int salary ) {
+      this.salary = salary;
+   }
+}
+````
 
 
 > sources
+* https://docs.jboss.org/hibernate/core/3.6/reference/fr-FR/html/tutorial.html
 * https://www.tutorialspoint.com/hibernate/orm_overview.htm
 * https://access.redhat.com/documentation/en-us/red_hat_jboss_enterprise_application_platform/7.1/html/developing_hibernate_applications/introduction
