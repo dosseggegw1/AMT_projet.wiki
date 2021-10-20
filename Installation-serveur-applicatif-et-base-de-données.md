@@ -80,9 +80,44 @@ Pour accéder à la page par défaut de WildFly, lancer un navigateur et utilise
 `http://<your_domain_or_IP_address>:8080`. Dans le cas où le serveur est fonctionnel, une page de bienvenue sera affiché.
 
 ### Configuration du pannel administrateur
+#### Créer un compte utilisateur
+Dans un premier temps il faut créer un compte utilisateur qui permetra de se connecter à la console graphique ou CLI. Pour créer un nouvel utilisateur, nous utilisons le script `add-user.sh`
+````bash
+sudo /opt/wildfly/bin/add-user.sh
+````
+Plusieurs questions pour le configurer seront demandés, nous nous sommes basés sur les réponses suivantes : 
+````bash
+What type of user do you wish to add? 
+ a) Management User (mgmt-users.properties) 
+ b) Application User (application-users.properties)
+(a): # choisir a
 
+Enter the details of the new user to add.
+Using realm 'ManagementRealm' as discovered from the existing property files.
+Username : # saisir un username
 
+Password recommendations are listed below. To modify these restrictions edit the add-user.properties configuration file.
+ - The password should be different from the username
+ - The password should not be one of the following restricted values {root, admin, administrator}
+ - The password should contain at least 8 characters, 1 alphabetic character(s), 1 digit(s), 1 non-alphanumeric symbol(s)
+Password : # saisir un password
+Re-enter Password : # le resaisir 0/
 
+What groups do you want this user to belong to? (Please enter a comma separated list, or leave blank for none)[  ]: 
+About to add user 'linuxize' for realm 'ManagementRealm'
+Is this correct yes/no? # saisir yes
+Added user 'linuxize' to file '/opt/wildfly-16.0.0.Final/standalone/configuration/mgmt-users.properties'
+Added user 'linuxize' to file '/opt/wildfly-16.0.0.Final/domain/configuration/mgmt-users.properties'
+Added user 'linuxize' with groups  to file '/opt/wildfly-16.0.0.Final/standalone/configuration/mgmt-groups.properties'
+Added user 'linuxize' with groups  to file '/opt/wildfly-16.0.0.Final/domain/configuration/mgmt-groups.properties'
+Is this new user going to be used for one AS process to connect to another AS process? 
+e.g. for a slave host controller connecting to the master or for a Remoting connection for server to server EJB calls.
+yes/no? #saisir yes
+To represent the user add the following to the server-identities definition <secret value="..." />
+````
+Le nouvel utilisateur sera ainsi ajouté aux fichiers d'authentification. 
+
+#### Activer au pannel administrateur
 
 ## MySQL
 Nous allons expliquer comment installer MySQL sur une distribution Linux (sur Debian), la mise en place de l'environnement, ainsi qu'ajouter une petit documentation pour les commandes.
