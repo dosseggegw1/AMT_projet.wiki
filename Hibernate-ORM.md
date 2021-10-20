@@ -269,8 +269,13 @@ session.delete(employee);
 session.getTransaction().commit();
 session.close();
 ````
-
-
+## Requêtes Query
+Une autre possibilité d'effectuer des requêtes c'est avec `Query`. On ajoute une requêtes MySQL dans une String et on la crée avec `Query`. Par la suite, une liste nous est retournée:
+````java
+String hql = "SELECT E.firstName FROM Employee E";
+Query query = session.createQuery(hql);
+List results = query.list();
+````
 
 > sources
 * https://docs.jboss.org/hibernate/core/3.6/reference/fr-FR/html/tutorial.html
