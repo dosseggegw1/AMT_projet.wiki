@@ -81,6 +81,8 @@ Pour accéder à la page par défaut de WildFly, lancer un navigateur et utilise
 
 ### Configuration du pannel administrateur
 #### Créer un compte utilisateur
+> Il est aussi possible de gérer les comptes utilisateurs depuis l'interface graphique si celle-ci a été mise en place.
+
 Dans un premier temps il faut créer un compte utilisateur qui permetra de se connecter à la console graphique ou CLI. Pour créer un nouvel utilisateur, nous utilisons le script `add-user.sh`
 ````bash
 sudo /opt/wildfly/bin/add-user.sh
@@ -116,7 +118,7 @@ yes/no? #saisir yes
 To represent the user add the following to the server-identities definition <secret value="..." />
 ````
 Le nouvel utilisateur sera ainsi ajouté aux fichiers d'authentification. 
-> Il est aussi possible de gérer les comptes utilisateurs depuis l'interface graphique si celle-ci a été mise en place.
+
 
 #### Activer au pannel administrateur
 
