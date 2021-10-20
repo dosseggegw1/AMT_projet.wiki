@@ -1,7 +1,7 @@
 ## Hibernate ?
 Un ORM (Object-Relational Mapping) est un outil qui permet de convertir des bases de données relationnelles en langage de programmation orientée objets (-> Java).
 
-> IMAGE SCHEMA HIBERNATE
+![](https://github.com/dosseggegw1/AMT_projet/blob/main/img/hibernate_arch.png)
 
 Donc la base de données et liée directement au code Java à l'aide d'un driver (JTA, JDBC ou JNDI).
 
