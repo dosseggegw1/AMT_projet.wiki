@@ -41,3 +41,7 @@ Ici on fait hériter notre classe de "HttpServlet" puisque notre classe va servi
 La méthode "doGet" prend un paramètre la requête et la réponse du servlet HTTP afin de rediriger le tout vers la vue grâce à la méthode "getRequestDispatcher" et du "forward".
 
 Le "path" qu'il faut donner au getRequestDispatcher est relative par rapport au dossier "webapp".
+
+
+
+Je me suis en partie inspiré de ce tutoriel sur les redirections JSP : https://www.wideskills.com/jsp/jsp-request-redirect-and-forward
