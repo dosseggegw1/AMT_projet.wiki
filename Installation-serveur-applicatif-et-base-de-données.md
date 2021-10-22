@@ -170,12 +170,12 @@ sudo systemctl status mysql
 oct 20 17:05:29 debian systemd[1]: Starting MySQL Community Server...
 oct 20 17:05:29 debian systemd[1]: Started MySQL Community Server.
 ````
-Si l'était est inactif, tentez d'entrer cette commande:
+Si l'état est inactif, entrez cette commande:
 ````bash
 sudo systemctl restart mysql
 ````
 
-En cas d'erreur "ERROR 1698 (28000): Access denied for user 'root'@'localhost'", procéder de la manière suivante pour modifier le mot de passe de l'utilisateur `root` (il faut modifier le mot de passe pour ne pas utiliser `root` une seconde fois) : 
+En cas d'erreur "ERROR 1698 (28000): Access denied for user 'root'@'localhost'", procéder de la manière suivante pour modifier le mot de passe de l'utilisateur `root` (il faut modifier le mot de passe pour ne pas utiliser `root` une seconde fois): 
 
 ````bash
 $ sudo mysql
