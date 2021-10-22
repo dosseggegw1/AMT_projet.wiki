@@ -175,3 +175,9 @@ Si l'était est inactif, tentez d'entrer cette commande:
 sudo systemctl restart mysql
 ````
 
+En cas d'erreur "ERROR 1698 (28000): Access denied for user 'root'@'localhost'", procéder de la manière suivante pour modifier le mot de passe de l'utilisateur `root` (il faut modifier le mot de passe pour ne pas utiliser `root` une seconde fois) : 
+
+````bash
+$ sudo mysql
+mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'root';
+````
