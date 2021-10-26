@@ -187,6 +187,7 @@ Pour se connecter :
 $ mysql -u root -p
 Enter password: 
 ````
+## PHPMyAdmin & Apache
 
 Pour visualiser le contenu de la base de données, il faut installer `apache` et `phpmyadmin` (sur une distribution Linux) :
 
