@@ -187,3 +187,58 @@ Pour se connecter :
 $ mysql -u root -p
 Enter password: 
 ````
+
+Pour visualiser le contenu de la base de données, il faut installer `apache` et `phpmyadmin` (sur une distribution Linux) :
+
+````bash
+// Téléchargement des paquets nécessaires Apache et PHP
+$ sudo apt install apache2
+$ sudo apt install php php-zip php-json php-mbstring php-mysql php-xml
+
+// Enable et start Apache
+$ sudo systemctl enable apache2
+$ sudo systemctl start apache2
+
+// Installation de phpmyadmin
+$ wget https://files.phpmyadmin.net/phpMyAdmin/5.1.1/phpMyAdmin-5.1.1-all-languages.zip
+$ unzip phpMyAdmin-5.1.1-all-languages.zip 
+$ mv phpMyAdmin-5.1.1-all-languages /usr/share/phpmyadmin
+$ sudo mv phpMyAdmin-5.1.1-all-languages /usr/share/phpmyadmin
+
+$ mkdir /usr/share/phpmyadmin/tmp
+$ chown -R www-data:www-data /usr/share/phpmyadmin
+$ chmod 777 /usr/share/phpmyadmin/tmp 
+
+// Création du fichier de configuration
+$ sudo vi /etc/apache2/conf-available/phpmyadmin.conf 
+````
+Ajouter dans le fichier créé lors de la dernière commande ci-dessus : 
+
+````
+Alias /phpmyadmin /usr/share/phpmyadmin
+Alias /phpMyAdmin /usr/share/phpmyadmin
+ 
+<Directory /usr/share/phpmyadmin/>
+   AddDefaultCharset UTF-8
+   <IfModule mod_authz_core.c>
+      <RequireAny>
+      Require all granted
+     </RequireAny>
+   </IfModule>
+</Directory>
+ 
+<Directory /usr/share/phpmyadmin/setup/>
+   <IfModule mod_authz_core.c>
+     <RequireAny>
+       Require all granted
+     </RequireAny>
+   </IfModule>
+</Directory>
+````
+Puis pour terminer, il faut relancer `apache` : 
+````bash
+$ sudo a2enconf phpmyadmin 
+$ sudo systemctl restart apache2
+````
+
+Pour accéder à `phpmyadmin`, il faut se connecter sur http://localhost/phpmyadmin dans un navigateur, puis entrer les identifiants permettant d'accéder à la base de données.
