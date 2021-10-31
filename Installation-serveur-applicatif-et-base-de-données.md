@@ -119,8 +119,52 @@ To represent the user add the following to the server-identities definition <sec
 ````
 Le nouvel utilisateur sera ainsi ajouté aux fichiers d'authentification. 
 
+#### Activer le pannel administrateur
+Par défaut, le pannel administrateur est accessible via l'adresse : `http://localhost:9990/console`. Cependant, pour y avoir accès lorsqu'on est en remote il est impératif de suivre les modifications suivantes : 
+- Modifier le fichier `/etc/wildfly/wildfly.conf` comme ci-dessous
+````sh
+# The configuration you want to run
+WILDFLY_CONFIG=standalone.xml
 
-#### Activer au pannel administrateur
+# The mode you want to run
+WILDFLY_MODE=standalone
+
+# The address to bind to
+WILDFLY_BIND=0.0.0.0
+
+# The address console to bind to                     <---- Lignes à ajouter
+WILDFLY_CONSOLE_BIND=0.0.0.0
+````
+- Ensuite, ouvrir le fichier `/opt/wildfly/bin/launch.sh` et le modifier ainsi
+````sh
+#!/bin/bash
+
+if [ "x$WILDFLY_HOME" = "x" ]; then
+    WILDFLY_HOME="/opt/wildfly"
+fi
+
+if [[ "$1" == "domain" ]]; then
+    $WILDFLY_HOME/bin/domain.sh -c $2 -b $3 -bmanagement $4
+else
+    $WILDFLY_HOME/bin/standalone.sh -c $2 -b $3 -bmanagement $4
+fi
+````
+- La prochaine étape est de restart le service avec la commande `sudo systemctl restart wildfly`
+- On édite la ligne suivante au fichier `/etc/systemd/system/wildfly.service` dans la section `[Service]`
+````sh
+ExecStart=/opt/wildfly/bin/launch.sh $WILDFLY_MODE $WILDFLY_CONFIG $WILDFLY_BIND $WILDFLY_CONSOLE_BIND
+````
+- On crée ensuite le répertoire : `/var/run/wildfly` et on ajuste les permissions 
+````sh
+sudo mkdir /var/run/wildfly/
+sudo chown wildfly: /var/run/wildfly/
+````
+- Puis on termine par redémarrer le service 
+````sh
+sudo systemclt daemon-reload
+sudo systemctl restart wildfly
+````
+Pour autant que le firewall ne bloque pas le port 9990, on peut acceder au pannel administrateur à l'adresse : `http://nom_domaine:9990/console`
 
 ## MySQL
 Nous allons expliquer comment installer MySQL sur une distribution Linux (sur Debian), la mise en place de l'environnement, ainsi qu'ajouter une petit documentation pour les commandes.
