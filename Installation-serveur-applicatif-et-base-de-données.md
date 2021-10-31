@@ -54,7 +54,7 @@ WILDFLY_MODE=standalone
 # The address to bind to
 WILDFLY_BIND=0.0.0.0
 ````
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXxx
+Ajout du script executable
 ````bash
 sudo cp /opt/wildfly/docs/contrib/scripts/systemd/launch.sh /opt/wildfly/bin/
 sudo sh -c 'chmod +x /opt/wildfly/bin/*.sh'
