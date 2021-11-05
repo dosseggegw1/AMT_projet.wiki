@@ -33,7 +33,12 @@ Ajoutez ce code dans le fichier:
     </dependencies>
 </module>
 ```
-On va ajouter la configuration de la base de données au fichier de configuration `standalone.xml.Pour ça on va utiliser le client JBoss afin de facilité l'édition du fichier:
+À présent, il faut redémarrer le service WildFly:
+```bash
+sudo systemctl restart wildfly
+```
+
+On va ajouter la configuration de la base de données au fichier de configuration `standalone.xml.Pour ça on va utiliser le client JBoss afin de faciliter l'édition du fichier:
 ```bash
 cd /opt/wildfly-22.0.0.Final/bin/
 ./jboss-cli.sh
@@ -80,13 +85,13 @@ On peut ajouter la base de données du projet:
 ```bash
 CREATE DATABASE IF NOT EXISTS AMT_SQL;
 ```
-Une fois créé (vérifier avec la commande `SHOW DATABASES;`), on peut utiliser la base de données:
-```bash
-USE DATABASE AMT_SQL;
-```
 Et lui ajouter des tables: 
 ```bash
 CREATE TABLE User (....);
+```
+Une fois créé (vérifier avec la commande `SHOW DATABASES;`), on peut utiliser la base de données:
+```bash
+USE DATABASE AMT_SQL;
 ```
 Pour cela, je vous laisse copier-coller la base de données qui se trouve dans la racine du projet.
 Une fois terminé, on peut afficher toutes nos tables pour vérifier que tout soit correct:
