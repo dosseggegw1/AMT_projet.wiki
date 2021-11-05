@@ -85,7 +85,7 @@ On peut ajouter la base de données du projet:
 ```bash
 CREATE DATABASE IF NOT EXISTS AMT_SQL;
 ```
-Et lui ajouter des tables: 
+Et lui ajouter des tables. Pour cela, je vous laisse copier-coller la base de données qui se trouve dans la racine du projet.: 
 ```bash
 CREATE TABLE User (....);
 ```
@@ -93,7 +93,6 @@ Une fois créé (vérifier avec la commande `SHOW DATABASES;`), on peut utiliser
 ```bash
 USE DATABASE AMT_SQL;
 ```
-Pour cela, je vous laisse copier-coller la base de données qui se trouve dans la racine du projet.
 Une fois terminé, on peut afficher toutes nos tables pour vérifier que tout soit correct:
 ```bash
 SHOW TABLES;
