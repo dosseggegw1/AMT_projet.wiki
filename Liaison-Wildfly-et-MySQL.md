@@ -113,3 +113,9 @@ Pour les redémarrer s'ils sont inactifs:
 sudo systemctl restart mysql
 sudo systemctl restart wildfly
 ```
+## Test de l'application
+1. Premièrement, après avoir fait un `git pull` sur la branche `develop`, on effectue `mvn clean install package` dans le projet
+2. On peut se connecter sur la console d'administration du serveur applicatif via le port `9990`
+3. On récupère le fichier `shop.war` qu'on déploie sur le serveur
+4. On se rend sur la page `localhost:8080/shop/hello-database`
+5. Normalement une adresse e-mail devrait être affichée !
