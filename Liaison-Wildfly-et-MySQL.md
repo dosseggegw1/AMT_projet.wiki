@@ -1,7 +1,7 @@
 ## Configuration du serveur Wildfly
 Installation du connecteur MySQL, on prend la version `8.0.17` pour qu'elle soit compatible avec notre plugin maven.
 ```bash
-sudo cd /opt
+cd /opt
 sudo wget https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-java-8.0.17.tar.gz
 ```
 On peut l'extraire directement afin de récupérer le `.jar`:
@@ -13,8 +13,12 @@ Setup du MySQL JDBC Driver en tant que module Wildfly:
 sudo mkdir -p /opt/wildfly-22.0.0.Final/modules/system/layers/base/com/mysql/main
 ```
 !! Le chemin de wildfly dépend de votre propre installation !!
+
+On copie le connecteur vers `/opt/wildfly-22.0.0.Final/modules/system/layers/base/com/mysql/main`.
+
 On crée maintenant un fichier `module.xml` qui nous permet de configurer le driver en tant que module wildfly:
 ```bash
+cd wildfly-22.0.0.Final/modules/system/layers/base/com/mysql/main
 sudo nano module.xml
 ```
 Ajoutez ce code dans le fichier:
@@ -35,6 +39,7 @@ cd /opt/wildfly-22.0.0.Final/bin/
 ./jboss-cli.sh
 ```
 Le script vous demandera de vous connecter, vous pouvez entrer `connect` et ils vous demandera de vous logguer, c'est l'identifiant créé pour la console d'administration.
+!!! SVP FAITES ATTENTION AU MOT DE PASSE SQL, MODIFIEZ-LE PAR RAPPORT À VOTRE CONFIGURATION MYSQL, ICI C'EST ROOT !!! SI VOUS AVEZ UN AUTRE MDP, MERCI DE LE DIRE A NOEMIE !!!
 Une fois loggué, entrez cette commande:
 ```bash
 data-source add --jndi-name=java:jboss/datasources/MySQLDS --name=MySQLDS --enabled=true --use-java-context=true --connection-url=jdbc:mysql://localhost:3306/AMT_SQL --driver-name=mysql --min-pool-size=2 --max-pool-size=10 --user-name=root --password=root
