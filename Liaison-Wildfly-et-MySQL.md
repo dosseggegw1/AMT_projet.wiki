@@ -38,7 +38,7 @@ Ajoutez ce code dans le fichier:
 sudo systemctl restart wildfly
 ```
 
-On va ajouter la configuration de la base de données au fichier de configuration `standalone.xml.Pour ça on va utiliser le client JBoss afin de faciliter l'édition du fichier:
+On va ajouter la configuration de la base de données au fichier de configuration `standalone.xml`.Pour ça on va utiliser le client JBoss afin de faciliter l'édition du fichier:
 ```bash
 cd /opt/wildfly-22.0.0.Final/bin/
 ./jboss-cli.sh
