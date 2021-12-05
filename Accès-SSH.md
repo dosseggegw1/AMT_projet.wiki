@@ -17,6 +17,12 @@ Ces 2 commandes sont à exécuter sur notre machine locale, il faut également a
 WARNING : Il est important de noter que pour utiliser les clés SSH il faut restreindre leur accès uniquement à votre utilisateur puisque ces clés sont des clés privées.
 
 
+## Commande pour accéder à la DMZ en SSH pour utiliser le serveur d'authentification
+
+Il faut lancer la commande ssh suivante.
+ssh -L 23:10.0.1.92:22 -L 3000:10.0.1.92:8080 SHOPELS@16.170.194.237 -i "AMT-DMZ-SHOPELS.pem"
+Le serveur authentification est accessible au port 3000.
+
 ## Alternative
 
 1. Créer un fichier `config` dans le répertoire `.ssh` et y mettre les lignes : 
