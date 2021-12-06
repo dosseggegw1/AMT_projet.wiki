@@ -4,7 +4,7 @@ Il faut rajouter un test dans la méthode doGet ou on vérifie si l'utilisateur 
 ```
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        if(request.getSession().getAttribute("role") != null && request.getSession().getAttribute("role").equals("user")){
+        if(request.getSession().getAttribute("role") != null && request.getSession().getAttribute("role").equals("admin")){
             request.getRequestDispatcher("/WEB-INF/view/admin/admin.jsp").forward(request, response);
         }
         else{
