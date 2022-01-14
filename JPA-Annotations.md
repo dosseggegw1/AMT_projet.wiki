@@ -41,8 +41,8 @@ Description des annotations:
 | `@NamedQueries`| Spécifie plusieurs `@NamedQuery`|`@NamedQueries({@NamedQuery(name="selectUserEmail", query = "SELECT emailAddress from User"), @NamedQuery...})`|
 |`@OneToOne`|Spécifie une relation d'un-à-un avec une clé étrangère|`@OneToOne`<br /> `@JoinColumn(name = "details_id")`<br /> `private PhoneDetails details;`|
 
-/!\ je vous encourage vivement de jeter un coup d'oeil sur la doc qui est très complète
+/!\ Nous vous encourageons vivement à jeter un coup d'oeil sur la doc qui est très complète.
 
-> sources:
+> Sources:
 * [All JPA Annotations](https://dzone.com/articles/all-jpa-annotations-mapping-annotations)
 * [Annotations Doc](https://docs.jboss.org/hibernate/orm/5.3/userguide/html_single/Hibernate_User_Guide.html#associations-one-to-one)
