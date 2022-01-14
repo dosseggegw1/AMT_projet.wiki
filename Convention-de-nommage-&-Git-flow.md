@@ -5,6 +5,8 @@ Les issues seront nommées de la sorte:
 - [action] + [sujet]
 
 #### Branches (basé sur Gitflow)
+> Source : https://www.atlassian.com/fr/git/tutorials/comparing-workflows/gitflow-workflow
+
 La branche **main** est uniquement utilisée pour les releases officielles de l'application alors que la branche **develop** sert de branche d'intégration des features.
 
 Chaque **feature_XX** possède sa propre branche. Lorsqu'elle est terminée, elle est merge avec la branche **develop**. 
